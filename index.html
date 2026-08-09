@@ -20,6 +20,7 @@
     --amber: #ffb347;
     --border: #1c2b21;
     --mono: 'JetBrains Mono', monospace;
+    --mx: 50%; --my: 50%;
   }
 
   *{ box-sizing:border-box; margin:0; padding:0; }
@@ -34,6 +35,17 @@
     line-height:1.6;
     overflow-x:hidden;
     position:relative;
+  }
+
+  /* matrix rain backdrop */
+  #matrix{
+    position:fixed; inset:0; z-index:0; opacity:0.16; pointer-events:none;
+  }
+
+  /* mouse-tracked glow */
+  .glow-layer{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(600px circle at var(--mx) var(--my), rgba(57,255,106,0.07), transparent 60%);
   }
 
   /* scanline / crt atmosphere */
@@ -54,10 +66,12 @@
   body::after{
     content:"";
     position:fixed; inset:0;
-    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.6) 100%);
     pointer-events:none;
     z-index:9998;
   }
+
+  header, main, footer{ position:relative; z-index:2; }
 
   a{ color:var(--accent); text-decoration:none; }
   a:hover{ text-decoration:underline; }
@@ -91,8 +105,20 @@
   .nav-links{
     display:flex; gap:20px; flex-wrap:wrap; font-size:0.82rem;
   }
-  .nav-links a{ color:var(--text-dim); }
+  .nav-links a{ color:var(--text-dim); position:relative; }
   .nav-links a:hover{ color:var(--accent); text-decoration:none; }
+  .nav-links a::before{ content:"["; color:var(--border); margin-right:2px; }
+  .nav-links a::after{ content:"]"; color:var(--border); margin-left:2px; }
+
+  .status{
+    display:flex; align-items:center; gap:6px; font-size:0.72rem; color:var(--text-dim);
+  }
+  .status-dot{
+    width:7px; height:7px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 6px var(--accent);
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:0.35; } }
 
   /* ---------- HERO / TERMINAL ---------- */
   .hero{
@@ -100,12 +126,39 @@
     display:flex; flex-direction:column; justify-content:center;
     padding-top:80px;
   }
+  .hud{ position:relative; }
+  .hud::before, .hud::after{
+    content:""; position:absolute; width:14px; height:14px;
+    border:1px solid var(--accent-dim); opacity:0.7; pointer-events:none;
+  }
+  .hud::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .hud::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
   .terminal{
     background:var(--panel);
     border:1px solid var(--border);
     border-radius:6px;
     box-shadow:0 0 40px rgba(57,255,106,0.06);
     overflow:hidden;
+    position:relative;
+  }
+
+  .glitch{ position:relative; display:inline-block; }
+  .glitch::before, .glitch::after{
+    content:attr(data-text); position:absolute; left:0; top:0; width:100%;
+    overflow:hidden; background:var(--bg); opacity:0.85;
+  }
+  .glitch::before{ color:var(--amber); animation:glitch-a 5s infinite steps(1); clip-path:inset(0 0 92% 0); }
+  .glitch::after{ color:var(--accent); animation:glitch-b 5s infinite steps(1); clip-path:inset(80% 0 0 0); }
+  @keyframes glitch-a{
+    0%,92%,100%{ transform:translate(0,0); clip-path:inset(0 0 92% 0); }
+    93%{ transform:translate(-2px,0); clip-path:inset(10% 0 70% 0); }
+    95%{ transform:translate(2px,0); clip-path:inset(60% 0 10% 0); }
+  }
+  @keyframes glitch-b{
+    0%,92%,100%{ transform:translate(0,0); clip-path:inset(80% 0 0 0); }
+    93%{ transform:translate(2px,0); clip-path:inset(30% 0 40% 0); }
+    95%{ transform:translate(-2px,0); clip-path:inset(5% 0 80% 0); }
   }
   .terminal-bar{
     background:#0a1310;
@@ -127,7 +180,7 @@
   @keyframes blink{ 50%{ opacity:0; } }
 
   .hero-name{
-    font-size:2.1rem; font-weight:800; color:var(--text); margin:14px 0 4px;
+    font-size:1.7rem; font-weight:800; color:var(--text); margin:14px 0 4px; line-height:1.3;
   }
   .hero-role{ color:var(--amber); font-size:1rem; font-weight:500; }
   .hero-loc{ color:var(--text-dim); font-size:0.85rem; margin-top:6px; }
@@ -176,7 +229,7 @@
     background:var(--panel); border:1px solid var(--border); border-radius:6px;
     padding:24px; margin-bottom:20px; transition:0.2s;
   }
-  .project:hover{ border-color:var(--accent-dim); }
+  .project:hover{ border-color:var(--accent-dim); box-shadow:0 0 24px rgba(57,255,106,0.08); }
   .project-top{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
   .project-name{ font-size:1.1rem; font-weight:700; color:var(--text); }
   .project-link{ font-size:0.8rem; }
@@ -217,13 +270,16 @@
   }
 
   @media (max-width:600px){
-    .hero-name{ font-size:1.5rem; }
+    .hero-name{ font-size:1.3rem; }
     section{ padding:60px 0; }
     .terminal-body{ font-size:0.82rem; padding:22px 16px 28px; }
   }
 </style>
 </head>
 <body>
+
+<canvas id="matrix"></canvas>
+<div class="glow-layer"></div>
 
 <header>
   <nav>
@@ -235,6 +291,7 @@
       <a href="#certs">cd ~/certs</a>
       <a href="#contato">cd ~/contato</a>
     </div>
+    <div class="status"><span class="status-dot"></span>SYSTEM ONLINE</div>
   </nav>
 </header>
 
@@ -242,20 +299,19 @@
 
   <!-- HERO -->
   <section class="hero" style="border-top:none;">
-    <div class="terminal">
+    <div class="terminal hud">
       <div class="terminal-bar">
         <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
         <span class="terminal-title">thiago@indaiatuba: ~</span>
       </div>
-      <div class="terminal-body">
+      <div class="terminal-body" id="bootTerminal">
         <div class="line"><span class="prompt">$</span> whoami</div>
-        <div class="hero-name">Thiago <span style="color:var(--text-dim); font-weight:400;">(TBoneTH)</span></div>
+        <div class="hero-name"><span class="glitch" data-text="Thiago Francisco Silva Pinheiro">Thiago Francisco Silva Pinheiro</span> <span style="color:var(--text-dim); font-weight:400;">(TBoneTH)</span></div>
         <div class="hero-role">Suporte Técnico &amp; Desenvolvimento // Cibersegurança em formação</div>
         <div class="hero-loc">📍 Indaiatuba, SP</div>
 
         <div class="line" style="margin-top:22px;"><span class="prompt">$</span> cat objetivo.txt</div>
-        <div class="out">Formado em Análise e Desenvolvimento de Sistemas, cursando pós em Cibersegurança.
-          Autodidata, mão na massa, construindo portfólio real projeto a projeto.<span class="cursor"></span></div>
+        <div class="out" id="typedOut"></div>
       </div>
     </div>
 
@@ -269,7 +325,7 @@
   <!-- SOBRE -->
   <section id="sobre">
     <div class="section-head reveal">
-      <div class="cmd"><span class="p">$</span> cat sobre.md</div>
+      <div class="cmd"><span class="p">$</span> cat sobre.md <span style="color:var(--border)">// 0x01</span></div>
       <h2>Sobre</h2>
     </div>
     <div class="about-text reveal">
@@ -282,7 +338,7 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="section-head reveal">
-      <div class="cmd"><span class="p">$</span> ls -la skills/</div>
+      <div class="cmd"><span class="p">$</span> ls -la skills/ <span style="color:var(--border)">// 0x02</span></div>
       <h2>Skills</h2>
     </div>
 
@@ -321,12 +377,12 @@
   <!-- PROJETOS -->
   <section id="projetos">
     <div class="section-head reveal">
-      <div class="cmd"><span class="p">$</span> ls -la projetos/</div>
+      <div class="cmd"><span class="p">$</span> ls -la projetos/ <span style="color:var(--border)">// 0x03</span></div>
       <h2>Projetos</h2>
     </div>
 
     <div class="reveal">
-      <div class="project">
+      <div class="project hud">
         <div class="project-top">
           <div class="project-name">Quarantine AI</div>
           <a class="project-link" href="https://github.com/TBoneTH/Quarantine-AI" target="_blank" rel="noopener">github ↗</a>
@@ -339,7 +395,7 @@
         </div>
       </div>
 
-      <div class="project">
+      <div class="project hud">
         <div class="project-top">
           <div class="project-name">Indaiatuba Resolve</div>
           <a class="project-link" href="https://github.com/TBoneTH/Indaiatuba-Resolve" target="_blank" rel="noopener">github ↗</a>
@@ -352,7 +408,7 @@
         </div>
       </div>
 
-      <div class="project">
+      <div class="project hud">
         <div class="project-top">
           <div class="project-name">Organizador de Arquivos</div>
           <a class="project-link" href="https://github.com/TBoneTH/organizador-de-arquivos" target="_blank" rel="noopener">github ↗</a>
@@ -365,7 +421,7 @@
         </div>
       </div>
 
-      <div class="project">
+      <div class="project hud">
         <div class="project-top">
           <div class="project-name">TBoneEyes</div>
           <a class="project-link" href="https://github.com/TBoneTH/TBoneEyes" target="_blank" rel="noopener">github ↗</a>
@@ -383,7 +439,7 @@
   <!-- CERTIFICAÇÕES -->
   <section id="certs">
     <div class="section-head reveal">
-      <div class="cmd"><span class="p">$</span> cat certificacoes.log</div>
+      <div class="cmd"><span class="p">$</span> cat certificacoes.log <span style="color:var(--border)">// 0x04</span></div>
       <h2>Certificações</h2>
     </div>
 
@@ -410,22 +466,22 @@
   <!-- CONTATO -->
   <section id="contato">
     <div class="section-head reveal">
-      <div class="cmd"><span class="p">$</span> ./contato.sh</div>
+      <div class="cmd"><span class="p">$</span> ./contato.sh <span style="color:var(--border)">// 0x05</span></div>
       <h2>Contato</h2>
     </div>
 
     <div class="contact-grid reveal">
-      <div class="contact-card">
+      <div class="contact-card hud">
         <div class="label">GitHub</div>
         <div class="value"><a href="https://github.com/TBoneTH" target="_blank" rel="noopener">github.com/TBoneTH</a></div>
       </div>
-      <div class="contact-card">
+      <div class="contact-card hud">
         <div class="label">LinkedIn</div>
-        <div class="value"><a href="#" target="_blank" rel="noopener">https://www.linkedin.com/in/thiago-francisco-900484352</a></div>
+        <div class="value"><a href="https://www.linkedin.com/in/thiago-francisco-900484352" target="_blank" rel="noopener">/in/thiago-francisco</a></div>
       </div>
-      <div class="contact-card">
+      <div class="contact-card hud">
         <div class="label">E-mail</div>
-        <div class="value"><a href="mailto:seuemail@exemplo.com">thiago.fsp@outlook.com</a></div>
+        <div class="value"><a href="mailto:thiago.fsp@outlook.com">thiago.fsp@outlook.com</a></div>
       </div>
     </div>
   </section>
@@ -444,6 +500,77 @@
     });
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // mouse-tracked glow
+  if(!reduceMotion){
+    window.addEventListener('pointermove', (e) => {
+      document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+      document.documentElement.style.setProperty('--my', e.clientY + 'px');
+    });
+  }
+
+  // matrix rain
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  let cols, drops;
+  const chars = 'アイウエオカキクケコサシスセソ01アカサタナ$#@&%*01';
+
+  function setupMatrix(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols = Math.floor(canvas.width / 16);
+    drops = new Array(cols).fill(0).map(() => Math.random() * -50);
+  }
+  setupMatrix();
+  window.addEventListener('resize', setupMatrix);
+
+  function drawMatrix(){
+    ctx.fillStyle = 'rgba(6,9,10,0.08)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#39ff6a';
+    ctx.font = '14px monospace';
+    for(let i = 0; i < cols; i++){
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(char, i * 16, drops[i] * 16);
+      if(drops[i] * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+
+  if(!reduceMotion){
+    setInterval(drawMatrix, 60);
+  } else {
+    canvas.style.display = 'none';
+  }
+
+  // real typing effect in the terminal
+  const typedText = "Formado em Análise e Desenvolvimento de Sistemas, cursando pós em Cibersegurança. Autodidata, mão na massa, construindo portfólio real projeto a projeto.";
+  const typedEl = document.getElementById('typedOut');
+
+  function typeOut(el, text, speed){
+    let i = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    function step(){
+      if(i <= text.length){
+        el.textContent = text.slice(0, i);
+        el.appendChild(cursor);
+        i++;
+        setTimeout(step, speed);
+      }
+    }
+    step();
+  }
+
+  if(typedEl){
+    if(reduceMotion){
+      typedEl.textContent = typedText;
+    } else {
+      typeOut(typedEl, typedText, 18);
+    }
+  }
 </script>
 
 </body>
