@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiago // TBoneTH — Portfólio</title>
+<meta name="description" content="Thiago (TBoneTH) — Suporte Técnico, Desenvolvimento e Cibersegurança. Indaiatuba, SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #06090a;
+    --bg-alt: #0d1613;
+    --panel: #0f1a15;
+    --text: #d8f0dc;
+    --text-dim: #6f8d78;
+    --accent: #39ff6a;
+    --accent-dim: #1f8a42;
+    --amber: #ffb347;
+    --border: #1c2b21;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--mono);
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* scanline / crt atmosphere */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:repeating-linear-gradient(
+      to bottom,
+      rgba(57,255,106,0.025) 0px,
+      rgba(57,255,106,0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events:none;
+    z-index:9999;
+  }
+
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+    pointer-events:none;
+    z-index:9998;
+  }
+
+  a{ color:var(--accent); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  ::selection{ background:var(--accent-dim); color:#fff; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    background:rgba(6,9,10,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+    z-index:100;
+  }
+  nav{
+    max-width:920px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px;
+  }
+  .logo{
+    font-weight:800; color:var(--accent); letter-spacing:0.5px; font-size:0.95rem;
+  }
+  .logo span{ color:var(--text-dim); }
+  .nav-links{
+    display:flex; gap:20px; flex-wrap:wrap; font-size:0.82rem;
+  }
+  .nav-links a{ color:var(--text-dim); }
+  .nav-links a:hover{ color:var(--accent); text-decoration:none; }
+
+  /* ---------- HERO / TERMINAL ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:80px;
+  }
+  .terminal{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:6px;
+    box-shadow:0 0 40px rgba(57,255,106,0.06);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    background:#0a1310;
+    border-bottom:1px solid var(--border);
+    padding:9px 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; }
+  .dot.r{ background:#ff5f57; } .dot.y{ background:#febc2e; } .dot.g{ background:#28c840; }
+  .terminal-title{ margin-left:10px; font-size:0.75rem; color:var(--text-dim); }
+  .terminal-body{ padding:28px 24px 34px; font-size:0.95rem; min-height:230px; }
+  .terminal-body .line{ margin-bottom:6px; }
+  .prompt{ color:var(--accent); }
+  .out{ color:var(--text-dim); }
+  .cursor{
+    display:inline-block; width:9px; height:1.1em; background:var(--accent);
+    vertical-align:text-bottom; animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-name{
+    font-size:2.1rem; font-weight:800; color:var(--text); margin:14px 0 4px;
+  }
+  .hero-role{ color:var(--amber); font-size:1rem; font-weight:500; }
+  .hero-loc{ color:var(--text-dim); font-size:0.85rem; margin-top:6px; }
+
+  .cta-row{ display:flex; gap:14px; margin-top:26px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:0.85rem; padding:11px 20px;
+    border-radius:4px; border:1px solid var(--accent); color:var(--accent);
+    background:transparent; cursor:pointer; transition:0.15s;
+  }
+  .btn:hover{ background:var(--accent); color:#06090a; text-decoration:none; }
+  .btn.ghost{ border-color:var(--border); color:var(--text-dim); }
+  .btn.ghost:hover{ background:var(--border); color:var(--text); }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:90px 0; border-top:1px solid var(--border); }
+  .section-head{ margin-bottom:38px; }
+  .cmd{
+    font-size:0.8rem; color:var(--text-dim);
+  }
+  .cmd .p{ color:var(--accent); }
+  h2{
+    font-size:1.6rem; font-weight:700; margin-top:6px; color:var(--text);
+  }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* about */
+  .about-text{ max-width:640px; color:var(--text); font-size:0.95rem; }
+  .about-text p{ margin-bottom:14px; }
+  .about-text .hl{ color:var(--accent); }
+
+  /* skills */
+  .skill-group{ margin-bottom:26px; }
+  .skill-group-title{ font-size:0.78rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    border:1px solid var(--border); background:var(--panel);
+    color:var(--text); font-size:0.82rem; padding:7px 13px; border-radius:4px;
+  }
+  .chip::before{ content:"# "; color:var(--accent); }
+
+  /* projects */
+  .project{
+    background:var(--panel); border:1px solid var(--border); border-radius:6px;
+    padding:24px; margin-bottom:20px; transition:0.2s;
+  }
+  .project:hover{ border-color:var(--accent-dim); }
+  .project-top{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  .project-name{ font-size:1.1rem; font-weight:700; color:var(--text); }
+  .project-link{ font-size:0.8rem; }
+  .project-desc{ color:var(--text-dim); font-size:0.88rem; margin:10px 0 14px; max-width:640px; }
+  .project-tags{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tag{ font-size:0.72rem; color:var(--amber); border:1px solid var(--border); padding:3px 9px; border-radius:3px; }
+
+  /* certifications */
+  .cert-list{ display:flex; flex-direction:column; gap:0; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .cert-row{
+    display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding:16px 20px; border-bottom:1px solid var(--border); background:var(--panel);
+    font-size:0.88rem;
+  }
+  .cert-row:last-child{ border-bottom:none; }
+  .cert-name{ color:var(--text); }
+  .cert-org{ color:var(--text-dim); }
+
+  /* contact */
+  .contact-grid{ display:flex; flex-wrap:wrap; gap:14px; }
+  .contact-card{
+    flex:1 1 200px; background:var(--panel); border:1px solid var(--border); border-radius:6px;
+    padding:18px 20px; font-size:0.86rem;
+  }
+  .contact-card .label{ color:var(--text-dim); font-size:0.72rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .contact-card .value{ color:var(--accent); word-break:break-word; }
+
+  footer{
+    border-top:1px solid var(--border); padding:30px 0; text-align:center;
+    color:var(--text-dim); font-size:0.78rem;
+  }
+  footer .p{ color:var(--accent); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .cursor{ animation:none; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+
+  @media (max-width:600px){
+    .hero-name{ font-size:1.5rem; }
+    section{ padding:60px 0; }
+    .terminal-body{ font-size:0.82rem; padding:22px 16px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">tbone<span>@</span>portfolio<span>:~$</span></div>
+    <div class="nav-links">
+      <a href="#sobre">cd ~/sobre</a>
+      <a href="#skills">cd ~/skills</a>
+      <a href="#projetos">cd ~/projetos</a>
+      <a href="#certs">cd ~/certs</a>
+      <a href="#contato">cd ~/contato</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">thiago@indaiatuba: ~</span>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span> whoami</div>
+        <div class="hero-name">Thiago <span style="color:var(--text-dim); font-weight:400;">(TBoneTH)</span></div>
+        <div class="hero-role">Suporte Técnico &amp; Desenvolvimento // Cibersegurança em formação</div>
+        <div class="hero-loc">📍 Indaiatuba, SP</div>
+
+        <div class="line" style="margin-top:22px;"><span class="prompt">$</span> cat objetivo.txt</div>
+        <div class="out">Formado em Análise e Desenvolvimento de Sistemas, cursando pós em Cibersegurança.
+          Autodidata, mão na massa, construindo portfólio real projeto a projeto.<span class="cursor"></span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="#projetos">Ver projetos</a>
+      <a class="btn ghost" href="https://github.com/TBoneTH" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="#contato">Contato</a>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="section-head reveal">
+      <div class="cmd"><span class="p">$</span> cat sobre.md</div>
+      <h2>Sobre</h2>
+    </div>
+    <div class="about-text reveal">
+      <p>Sou formado em <span class="hl">Análise e Desenvolvimento de Sistemas (ADS)</span> e atualmente curso pós-graduação em <span class="hl">Cibersegurança</span> na Cruzeiro do Sul. Desde 2022 já dava suporte técnico informal — resolvendo problema de gente próxima antes mesmo de ter isso no currículo.</p>
+      <p>Sou autodidata por natureza: construo meus projetos do zero, testo, erro, ajusto e documento tudo no processo. Meu foco hoje é evoluir em duas frentes que conversam entre si — <span class="hl">desenvolvimento</span> e <span class="hl">segurança de redes</span> — e transformar isso em portfólio de verdade, não só teoria.</p>
+      <p>Busco oportunidades como <span class="hl">Suporte Técnico / Help Desk</span> ou <span class="hl">Desenvolvedor Júnior</span> na região de Indaiatuba e interior de SP.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head reveal">
+      <div class="cmd"><span class="p">$</span> ls -la skills/</div>
+      <h2>Skills</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">Linguagens &amp; Dev</div>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">C#</span>
+          <span class="chip">HTML / CSS / JS</span>
+          <span class="chip">Git &amp; GitHub</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Segurança &amp; Redes</div>
+        <div class="chips">
+          <span class="chip">Fundamentos de Redes</span>
+          <span class="chip">Cybersecurity Essentials</span>
+          <span class="chip">Network Tooling</span>
+          <span class="chip">Azure / AI-900</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Suporte &amp; Ferramentas</div>
+        <div class="chips">
+          <span class="chip">Suporte Técnico</span>
+          <span class="chip">Diagnóstico de Sistemas</span>
+          <span class="chip">Documentação Técnica</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="section-head reveal">
+      <div class="cmd"><span class="p">$</span> ls -la projetos/</div>
+      <h2>Projetos</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="project">
+        <div class="project-top">
+          <div class="project-name">Quarantine AI</div>
+          <a class="project-link" href="https://github.com/TBoneTH/Quarantine-AI" target="_blank" rel="noopener">github ↗</a>
+        </div>
+        <div class="project-desc">
+          Aplicação desktop que usa machine learning (RandomForest) para classificação de ameaças, evoluída de um projeto acadêmico em grupo para um projeto individual completo, com interface própria, suíte de testes e documentação técnica.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">customtkinter</span><span class="tag">pytest</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-top">
+          <div class="project-name">TBoneEyes</div>
+          <a class="project-link" href="https://github.com/TBoneTH" target="_blank" rel="noopener">github ↗</a>
+        </div>
+        <div class="project-desc">
+          Ferramenta de inteligência de rede voltada para cibersegurança, em desenvolvimento ativo — com foco em coleta e análise de dados de rede.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Networking</span><span class="tag">Cybersecurity</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-top">
+          <div class="project-name">Maria Eduarda Beauty</div>
+          <a class="project-link" href="https://github.com/TBoneTH" target="_blank" rel="noopener">github ↗</a>
+        </div>
+        <div class="project-desc">
+          Site institucional para clínica de estética, com agendamento via WhatsApp, animações de scroll e galeria com lightbox — projeto real para cliente.
+        </div>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICAÇÕES -->
+  <section id="certs">
+    <div class="section-head reveal">
+      <div class="cmd"><span class="p">$</span> cat certificacoes.log</div>
+      <h2>Certificações</h2>
+    </div>
+
+    <div class="cert-list reveal">
+      <div class="cert-row">
+        <span class="cert-name">CNA</span>
+        <span class="cert-org">Certificação</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">Python Básico</span>
+        <span class="cert-org">Fundação Bradesco — Escola Virtual</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">AI-900 (Azure AI Fundamentals)</span>
+        <span class="cert-org">Fundação Bradesco — Escola Virtual</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">Formação Complementar</span>
+        <span class="cert-org">IFRO / Cursa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="section-head reveal">
+      <div class="cmd"><span class="p">$</span> ./contato.sh</div>
+      <h2>Contato</h2>
+    </div>
+
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <div class="label">GitHub</div>
+        <div class="value"><a href="https://github.com/TBoneTH" target="_blank" rel="noopener">github.com/TBoneTH</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="label">LinkedIn</div>
+        <div class="value"><a href="#" target="_blank" rel="noopener">/* cole seu link aqui */</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="label">E-mail</div>
+        <div class="value"><a href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="label">WhatsApp</div>
+        <div class="value"><a href="#" target="_blank" rel="noopener">/* cole seu link wa.me aqui */</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span class="p">$</span> echo "built by TBoneTH — 2026"</div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
